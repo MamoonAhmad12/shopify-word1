@@ -1,0 +1,408 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamoon Ahmad | Shopify Developer in Multan</title>
+<meta name="description" content="Freelance Shopify developer building fast, custom stores that sell. Book a free call.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232a160b'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23f2b866' font-family='Georgia' font-style='italic'%3EMA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#fff8f0;--peach:#fdeedd;--ink:#2a160b;--deep:#1c0e06;--acc:#b4501c;--gold:#f2b866;--mute:#7b6a5d;--line:#ecdccb;--card:#fffdf9;--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--peach),var(--bg) 650px);background-color:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.8rem,6.4vw,5rem)}h2{font-size:clamp(2.1rem,4.4vw,3.3rem)}h3{font-size:1.55rem}
+em{font-style:italic;color:var(--acc)}
+a{color:inherit;text-decoration:none}
+p{color:var(--mute)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* section heading */
+.hd{max-width:700px;margin:0 0 46px}
+.ey{display:inline-flex;align-items:center;gap:14px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+.ey::before,.ey::after{content:"";width:34px;height:1px;background:var(--acc)}
+.hd p{margin-top:14px}
+
+/* buttons: dark box + terracotta arrow square */
+.bt{display:inline-flex;align-items:center;gap:22px;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:0 0 0 24px;min-height:52px;font:500 .98rem Inter,sans-serif;cursor:pointer;overflow:hidden;margin:0 10px 12px 0;transition:transform .3s,box-shadow .3s}
+.bt::after{content:"↗";display:grid;place-items:center;align-self:stretch;width:52px;background:var(--acc);font-size:1.1rem;transition:background .3s,transform .3s}
+.bt:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(42,22,11,.22)}
+.bt:hover::after{background:#d0632a}
+.bt:active{transform:translateY(0)}
+.bt.lt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bt.lt:hover{box-shadow:0 14px 28px rgba(180,80,28,.15)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:99px;padding:9px 20px;font-size:.92rem;transition:background .25s,color .25s}
+.pill:hover{background:var(--ink);color:#fff}
+
+/* cards */
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(120,70,30,.06);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:var(--acc);box-shadow:0 24px 50px rgba(120,70,30,.15)}
+.card p{margin-top:10px}
+.card .go{display:inline-flex;gap:8px;margin-top:18px;font-weight:600;color:var(--acc)}
+.card .go::after{content:"↗";transition:transform .3s}
+.card:hover .go::after{transform:translate(3px,-3px)}
+.img{border-radius:16px;overflow:hidden;margin:-14px -14px 20px;aspect-ratio:16/10;background:var(--line)}
+.img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img img{transform:scale(1.06)}
+.tags span{display:inline-block;font-size:.78rem;background:var(--peach);color:var(--acc);border-radius:99px;padding:3px 12px;margin:0 6px 6px 0;font-weight:500}
+
+/* loader */
+#ld{position:fixed;inset:0;background:var(--deep);color:var(--gold);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:34px;font:italic clamp(3.5rem,13vw,9rem)/1 var(--serif);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#ld.off{transform:translateY(-100%)}
+#ld small{font:500 .9rem Inter,sans-serif;color:#b69a82;letter-spacing:.1em}
+
+/* floating glass nav */
+header{position:sticky;top:0;z-index:50;padding:14px 14px 0}
+.nav{position:relative;max-width:1160px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 14px 0 14px;border-radius:40px;background:rgba(255,248,240,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(236,220,203,.9);box-shadow:0 10px 34px rgba(120,70,30,.1)}
+.logo{display:flex;align-items:center;gap:12px;font:600 1.05rem Inter,sans-serif}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold);font:italic 1.2rem var(--serif)}
+.logo i{font-style:normal;color:var(--acc)}
+nav{display:flex;gap:30px}
+nav a{position:relative;font-weight:500;font-size:.96rem}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:10px}
+.wa{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;transition:background .3s,transform .3s}
+.wa:hover{background:var(--acc);transform:scale(1.08)}
+#mb{display:none;background:none;border:1px solid var(--ink);border-radius:99px;padding:8px 16px;font:500 .9rem Inter;cursor:pointer}
+@media(max-width:980px){#mb{display:block}nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 40px rgba(120,70,30,.15)}nav.open{display:flex}.nr .pill{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:60px 0 80px}
+.chips{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 18px 5px 6px;font-size:.88rem;margin-bottom:26px}
+.chips b{background:#f7dcc3;color:var(--acc);border-radius:99px;padding:5px 14px;font-weight:600}
+.hero p{font-size:1.12rem;margin:24px 0 32px;max-width:500px}
+.ph{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px rgba(120,70,30,.22);aspect-ratio:4/4.6;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.cut{background:linear-gradient(180deg,#fdeedd,#f1c391)}
+.cut img{object-position:center bottom}
+.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(28,14,6,.55))}
+.gl{position:absolute;left:20px;bottom:22px;z-index:2;display:flex;flex-wrap:wrap;gap:10px;right:20px}
+.gl div{background:rgba(60,34,20,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:99px;padding:9px 18px;font-size:.85rem}
+.gl b{font:italic 1.3rem var(--serif);color:var(--gold);margin-right:6px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}}
+
+/* marquee */
+.mq{background:var(--ink);color:#fff;overflow:hidden;padding:28px 0;display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
+.mq small{padding:0 30px;color:var(--gold);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;flex:none}
+.mq div{display:flex;flex-wrap:wrap;align-items:center;font:1.9rem var(--serif)}
+.mq span{margin:0 28px}.mq span::after{content:"•";color:var(--acc);margin-left:56px;font-size:.9rem;vertical-align:middle}.mq span:last-child::after{display:none}
+@keyframes tp{to{transform:translateX(-50%)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px}
+.step{border-top:1px solid var(--ink);padding-top:22px;transition:border-color .3s}
+.step:hover{border-color:var(--acc)}
+.step span{font:italic 3rem/1 var(--serif);color:var(--acc)}
+.step h3{margin:14px 0 8px;font-size:1.35rem}
+
+/* reviews */
+.rq{font:1.35rem/1.4 var(--serif);color:var(--ink)}
+.rq::before{content:"“";display:block;font-size:4rem;line-height:.6;color:var(--acc);margin-bottom:10px}
+.nm{margin-top:20px;font-weight:600;font-size:.95rem}.nm small{display:block;font-weight:400;color:var(--mute)}
+
+/* panels */
+.panel{background:linear-gradient(135deg,#f9dcc0,#fdeedd);border:1px solid var(--line);border-radius:28px;padding:48px;display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.panel li{list-style:none;padding:5px 0;color:var(--mute)}.panel li::before{content:"✓";color:var(--acc);margin-right:10px;font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px;margin:26px 0}
+.stat b{display:block;font:2.6rem/1 var(--serif);color:var(--acc)}.stat span{font-size:.88rem;color:var(--mute)}
+
+/* pricing */
+.pr b{display:block;font:3rem/1 var(--serif);margin:14px 0}
+.pr ul{list-style:none;margin:16px 0 24px}.pr li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.pr li::before{content:"✓";color:var(--acc);margin-right:10px;font-weight:700}
+.pr.dk{background:var(--ink);border-color:var(--ink)}.pr.dk h3,.pr.dk b{color:#fff}.pr.dk p,.pr.dk li{color:#cdb9a6;border-color:#4a2f1e}
+.pr.dk .rec{display:inline-block;background:var(--acc);color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 14px;margin-bottom:12px}
+.pr.dk .bt{background:#fff;color:var(--ink)}
+
+/* faq */
+.fqw{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+@media(max-width:860px){.fqw{grid-template-columns:1fr;gap:30px}}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font:1.35rem var(--serif);list-style:none;display:flex;justify-content:space-between;gap:20px;transition:color .25s}
+summary::after{content:"+";font:300 1.8rem/1 Inter;color:var(--acc);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:hover{color:var(--acc)}
+details p{margin-top:10px;max-width:600px;animation:fd .4s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+.ct ul{list-style:none;margin-top:24px}.ct li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ct li a{transition:color .25s}.ct li a:hover{color:var(--acc)}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(180,80,28,.14)}
+textarea{min-height:130px;resize:vertical}
+
+
+/* social icons */
+.so{display:flex;gap:12px;margin-top:24px}
+.so a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #4a2d1a;color:#fff;background:rgba(255,255,255,.04);transition:background .3s,color .3s,transform .3s,border-color .3s}
+.so a:hover{background:var(--gold);color:var(--deep);border-color:var(--gold);transform:translateY(-3px)}
+footer .so a:hover{padding-left:0}
+
+/* dark cta + footer */
+.cta{background:radial-gradient(ellipse at 50% 0,#4a2616,var(--deep) 70%);color:#fff;text-align:center;padding:110px 0}
+.cta .ey{color:#fff}.cta .ey::before,.cta .ey::after{background:var(--gold)}
+.cta h2{font-size:clamp(2.4rem,6vw,4.6rem)}.cta em{color:var(--gold)}
+.cta p{color:#c7b3a0;max-width:480px;margin:18px auto 32px}
+.cta .bt{background:#fff;color:var(--ink);margin:0}
+footer{background:#140903;color:#c7b3a0;padding:80px 0 28px;font-size:.95rem}
+.fg{display:grid;gap:44px;grid-template-columns:1.6fr 1fr 1fr 1fr}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+@media(max-width:480px){.fg{grid-template-columns:1fr}}
+footer .logo{color:#fff;margin-bottom:18px}
+.fb p{max-width:360px;margin-bottom:20px;color:#a58f7c}
+.av{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:#fff;border:1px solid #3d2616;border-radius:99px;padding:7px 16px;margin-bottom:22px}
+.av::before{content:"";width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%,100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+footer h4{font:italic 1.4rem var(--serif);color:var(--gold);margin-bottom:16px;font-weight:400}
+footer .fc a{display:block;padding:5px 0;color:#c7b3a0;transition:color .25s,padding-left .25s}
+footer .fc a:hover{color:var(--gold);padding-left:8px}
+.big{font:italic clamp(3rem,13vw,11rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px #4a2f1e;margin:70px 0 26px;white-space:nowrap;transition:color .5s,-webkit-text-stroke-color .5s;cursor:default}
+.big:hover{color:var(--gold);-webkit-text-stroke-color:var(--gold)}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid #2e1b0f;color:#8a735f;font-size:.88rem}
+.fl a{color:#fff;transition:color .25s}.fl a:hover{color:var(--gold)}
+/* warm light + glow on boxes */
+.card{position:relative;box-shadow:0 12px 32px rgba(120,70,30,.11),0 2px 6px rgba(120,70,30,.06),inset 0 1px 0 rgba(255,255,255,.95)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(242,184,102,.30),transparent 70%)}
+.card:hover::before{opacity:1}
+.card:hover{box-shadow:0 24px 50px rgba(180,80,28,.20),0 0 0 1px rgba(180,80,28,.35),0 0 40px rgba(242,184,102,.38)}
+.bt:hover{box-shadow:0 14px 28px rgba(42,22,11,.22),0 0 26px rgba(180,80,28,.38)}
+.ph{box-shadow:0 30px 60px rgba(120,70,30,.22),0 0 90px rgba(242,184,102,.35)}
+.gl div{box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+/* golden stars floating up, going outside the photo */
+.phw{position:relative}
+.stars{position:absolute;inset:-70px -55px;pointer-events:none;z-index:3;filter:drop-shadow(0 0 6px rgba(240,169,58,.95)) drop-shadow(0 0 2px rgba(255,255,255,.9))}
+.stars i{position:absolute;bottom:0;display:block;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) rotate(0deg) scale(.5);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),var(--up)) rotate(220deg) scale(1.1);opacity:0}}
+/* on click: shadow + light glowing up from the bottom */
+.bt{position:relative}
+.card::after,.bt::before{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .25s}
+.card::after{left:0;right:0;bottom:0;height:75%;border-radius:inherit;background:linear-gradient(0deg,rgba(242,184,102,.6),rgba(242,184,102,.18) 50%,transparent)}
+.bt::before{inset:0;background:linear-gradient(0deg,rgba(255,205,120,.7),transparent 75%)}
+.card:active{transform:translateY(-2px) scale(.99);box-shadow:0 14px 34px rgba(180,80,28,.38),0 0 0 1px var(--acc),0 0 36px rgba(242,184,102,.6),inset 0 -50px 60px -30px rgba(242,184,102,.6)}
+.card:active::after,.bt:active::before{opacity:1}
+.bt:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px rgba(42,22,11,.38),0 0 26px rgba(242,184,102,.75)}
+.pill:active,.wa:active{box-shadow:0 0 0 5px rgba(242,184,102,.55),0 8px 20px rgba(180,80,28,.3)}
+.card.lit{animation:glow .9s ease-out}
+.card.lit::after,.bt.lit::before{animation:flash .9s ease-out}
+.bt.lit{animation:glow .9s ease-out}
+@keyframes flash{20%{opacity:1}}
+@keyframes glow{35%{box-shadow:0 20px 44px rgba(180,80,28,.45),0 0 55px rgba(242,184,102,.8),inset 0 -50px 60px -30px rgba(242,184,102,.65)}}
+@media(max-width:700px){section{padding:64px 0}.panel{padding:30px}.cta{padding:80px 0}}
+@media(prefers-reduced-motion:reduce){.stars i{animation-duration:16s!important}#ld{display:none}.mq div{animation:none}*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<div id="ld"><span>Mamoon Ahmad.</span><span><span id="pc">0</span><small> %</small></span></div>
+
+<header>
+ <div class="nav">
+  <a class="logo" href="#top"><b>MA</b>Mamoon Ahmad<i>.</i></a>
+  <nav id="nav">
+   <a href="#services">Services</a>
+   <a href="#work">Work</a>
+   <a href="#reviews">Reviews</a>
+   
+   <a href="#blog">Insights</a>
+   <a href="#about">About</a>
+  </nav>
+  <div class="nr">
+   <button id="mb">Menu</button>
+   <a class="pill" href="#contact">Book a call</a>
+   <a class="wa" href="https://www.linkedin.com/in/mamoon-ahmad-b5122643b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+   <a class="wa" href="https://wa.me/923077156545" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+  </div>
+ </div>
+</header>
+
+<main id="top" class="wrap">
+ <div class="hero">
+  <div>
+   <div class="chips"><b>Shopify Developer</b>Available for new projects</div>
+   <h1><em>Shopify</em> stores that load fast and sell.</h1>
+   <p>I’m Mamoon Ahmad, a freelance Shopify developer in Multan. I build custom themes and fix slow or messy stores, and you deal with me directly from the first call to launch.</p>
+   <a class="bt" href="#contact">Get a free quote</a>
+   <a class="bt lt" href="#work">See my work</a>
+  </div>
+  <div class="ph shade cut">
+   <img src="hero-me.webp" alt="Mamoon Ahmad, Shopify developer">
+   <div class="gl">
+    <div><b>2026</b>Freelancing since</div>
+    <div><b>Liquid</b>Custom themes</div>
+    <div><b>Remote</b>Clients worldwide</div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<div class="mq" aria-hidden="true"><small>Worked with</small><div id="tp"></div></div>
+
+<section id="services"><div class="wrap">
+ <div class="hd"><h2>What I can build for your store</h2><p>From a first theme install to a full custom rebuild.</p></div>
+ <div class="grid" id="svc"></div>
+</div></section>
+
+<section id="approach" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="hd"><h2>How a project works</h2></div>
+ <div class="steps" id="st"></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="hd"><h2>Stores I’ve worked on</h2></div>
+ <div class="grid" id="pj"></div>
+</div></section>
+
+<section id="cases" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="hd"><h2>Results</h2></div>
+ <div class="grid" id="cs"></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <div class="hd"><h2>What clients say</h2></div>
+ <div class="grid" id="rv"></div>
+</div></section>
+
+<section id="about"><div class="wrap" style="display:grid;gap:60px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center">
+ <div class="ph" style="aspect-ratio:4/4.4"><img src="about.webp" alt="Mamoon Ahmad working at his desk"></div>
+ <div>
+  <h2>About me</h2>
+  <p style="margin-top:18px">I’m Mamoon Ahmad, a Shopify developer in Multan, Pakistan, with 1+ year of hands-on experience designing, building and customizing Shopify stores. I build responsive, easy-to-use stores around what a business actually needs, not templated defaults. I’ve been freelancing since 2026 and work with clients directly.</p><p style="margin-top:12px">My toolkit is HTML5, CSS3, JavaScript, Shopify Liquid and JSON, which lets me build custom sections, blocks and full themes that stay clean and easy to maintain.</p>
+  <div class="stat"><div><b>1:1</b><span>Direct access to me</span></div><div><b>100%</b><span>Custom-built</span></div><div><b>1+ yr</b><span>Shopify experience</span></div></div>
+  <a class="bt" href="#contact">Book a call</a>
+ </div>
+</div></section>
+
+<section id="blog"><div class="wrap">
+ <div class="hd"><h2>Articles</h2></div>
+ <div class="grid" id="bl"></div>
+</div></section>
+
+<section id="faq" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap fqw">
+ <div><h2>Common questions</h2><p style="margin-top:16px">Don’t see yours? Send me a message.</p></div>
+ <div id="fq"></div>
+</div></section>
+
+<section id="contact"><div class="wrap ct">
+ <div>
+  <h2>Contact me</h2>
+  <ul>
+   <li><a href="mailto:m8562485@gmail.com">m8562485@gmail.com</a></li>
+   <li><a href="https://wa.me/923077156545">WhatsApp 03077156545</a></li>
+   <li>Multan, Pakistan · Remote worldwide</li>
+   <li>Replies within 24 hours</li>
+  </ul>
+ </div>
+ <form id="cf" class="card" style="box-shadow:none">
+  <h3>Tell me about your project</h3>
+  <input id="n" placeholder="Your name" required>
+  <input id="e" type="email" placeholder="Email" required>
+  <select id="s"><option>New Shopify store</option><option>Custom theme or Liquid sections</option><option>Store redesign</option><option>Speed optimization</option><option>Something else</option></select>
+  <textarea id="m" placeholder="What are you trying to build or fix?" required></textarea>
+  <button class="bt" type="submit">Send message</button>
+ </form>
+</div></section>
+
+<div class="cta"><div class="wrap">
+ <p class="ey">Get in touch</p>
+ <h2>Have a store in mind? <em>Let’s talk.</em></h2>
+ <p>Tell me what you want to build or fix. I’ll reply within a day with how I’d approach it.</p>
+ <a class="bt" href="#contact">Send me a message</a>
+</div></div>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div class="fb">
+   <a class="logo" href="#top"><b>MA</b>Mamoon Ahmad<i>.</i></a>
+   <p>Freelance Shopify developer in Multan, Pakistan. Custom stores, Liquid sections and faster pages for brands worldwide.</p>
+   <div class="av">Available for new projects</div><br>
+   <a class="bt" href="#contact" style="margin:0">Start a project</a>
+   <div class="so"><a href="https://www.linkedin.com/in/mamoon-ahmad-b5122643b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://wa.me/923077156545" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a></div>
+  </div>
+  <div class="fc"><h4>Services</h4><a href="#services">Theme development</a><a href="#services">Theme customization</a><a href="#services">Figma to Shopify</a><a href="#services">Speed optimization</a></div>
+  <div class="fc"><h4>Explore</h4><a href="#work">My work</a><a href="#cases">Case studies</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
+  <div class="fc"><h4>Connect</h4><a href="mailto:m8562485@gmail.com">m8562485@gmail.com</a><a href="https://wa.me/923077156545">WhatsApp 03077156545</a><a href="https://www.linkedin.com/in/mamoon-ahmad-b5122643b/">LinkedIn</a></div>
+ </div>
+ <div class="big" aria-hidden="true">Mamoon Ahmad</div>
+ <div class="fl"><span>© 2026 Mamoon Ahmad. All rights reserved.</span><span>Multan · PKT (GMT+5) · Replies within 24 hours</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+
+<script>
+function $(i){return document.getElementById(i)}
+function put(i,h){$(i).innerHTML=h}
+
+// loader
+var p=0,t=setInterval(function(){p+=4;$('pc').textContent=p;if(p>=100){clearInterval(t);setTimeout(function(){$('ld').classList.add('off')},150)}},28);
+
+// menu
+$('mb').onclick=function(){$('nav').classList.toggle('open')};
+document.querySelectorAll('#nav a').forEach(function(a){a.onclick=function(){$('nav').classList.remove('open')}});
+
+// brand names
+var br=['JR Colombian Emeralds','Laboosh','WARHUS TM']; // client/brand names, e.g. ['Brand One','Brand Two']
+var tp=br.map(function(b){return '<span>'+b+'</span>'}).join('');put('tp',tp);
+if(!br.length)document.querySelector('.mq').style.display='none';
+
+// services
+var sv=[['Custom theme development','Fully custom Shopify themes built from scratch in Liquid, matched to your brand.'],['Theme customization','Adapting existing Shopify themes with custom sections, blocks and styling.'],['Figma to Shopify','Turning static designs into pixel-accurate, working Shopify sections.'],['Speed optimization','Trimming load times so visitors stay, browse and buy.'],['Store redesign','Refreshing tired storefronts into modern, conversion-focused stores.'],['Bug fixing & QA','Finding and fixing theme issues quickly, cleanly and for good.']];
+put('svc',sv.map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a class="go" href="#contact">Get a quote</a></div>'}).join(''));
+
+// steps
+var st=[['Scope & requirements','Understand your brand, goals and what the store needs to do.'],['Wireframe & Figma','Turn the plan into a clear visual structure before any code.'],['Liquid development','Custom sections, blocks and logic, built clean and documented.'],['Test & ship','Cross-device QA and performance checks, then go live.']];
+put('st',st.map(function(x,i){return '<div class="step"><span>0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join(''));
+
+// projects: name, tags, image link, live link
+var pj=[
+ ['JR Colombian Emeralds','Liquid|JSON|CSS3|JavaScript','project1.jpg','https://jrcolombianemeralds.com/','Custom Shopify theme for a home decor brand with a bespoke mega menu, curated collection layouts and upsell sections.'],
+ ['Laboosh','HTML5|Liquid|JavaScript','project2.jpg','https://laboosh.com/','Theme customization and a speed optimization pass for a streetwear label, with reworked product templates and less script weight.'],
+ ['WARHUS TM','Liquid|JSON|JavaScript','project3.jpg','https://warhaus.com.au/','Figma-to-Shopify build with a custom slide-out cart drawer and subscription-aware product cards.']
+];
+function tg(s){return '<div class="tags">'+s.split('|').map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
+put('pj',pj.map(function(x){var L=' href="'+x[3]+'" target="_blank" rel="noopener"';return '<div class="card"><a'+L+'><div class="img"><img src="'+x[2]+'" alt="'+x[0]+'"></div></a>'+tg(x[1])+'<h3><a'+L+'>'+x[0]+'</a></h3><p>'+x[4]+'</p><a class="go"'+L+'>Visit store</a></div>'}).join(''));
+
+// case studies
+var cs=[]; // results, e.g. ['Project name','Real result','https://IMAGE-LINK','https://LINK']
+put('cs',cs.map(function(x){return '<div class="card"><div class="img"><img src="'+x[2]+'" alt="'+x[0]+'"></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a class="go" href="'+x[3]+'">View case study</a></div>'}).join(''));
+
+// reviews
+var rv=[]; // reviews, e.g. ['Review text','Client name','Owner · City']
+put('rv',rv.map(function(x){return '<div class="card"><p class="rq">'+x[0]+'</p><div class="nm">'+x[1]+'<small>'+x[2]+'</small></div></div>'}).join(''));
+
+// blog
+var bl=[]; // articles, e.g. ['Title','Short line','https://IMAGE-LINK','https://LINK']
+put('bl',bl.map(function(x){return '<div class="card"><div class="img"><img src="'+x[2]+'" alt="'+x[0]+'"></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a class="go" href="'+x[3]+'">Read article</a></div>'}).join(''));
+
+// faq
+var fq=[['How long does a typical Shopify build take?','Most theme customizations take 1 to 2 weeks. Full custom builds usually take 3 to 5 weeks, depending on scope.'],['Do you work with existing themes or only custom builds?','Both. I can customize an existing theme or build custom sections and layouts from scratch in Liquid.'],['What do you need from me to get started?','Collaborator access to your Shopify store, your brand assets and, if you have one, a Figma file or reference design.'],['Do you offer support after launch?','Yes. I offer post-launch fixes and monthly maintenance for stores that need continued updates.']];
+put('fq',fq.map(function(x,i){return '<details'+(i?'':' open')+'><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join(''));
+
+// hide any section that has no content yet, and its menu links
+['cs','rv','bl'].forEach(function(i){if(!$(i).innerHTML.trim()){var sec=$(i).closest('section');sec.style.display='none';document.querySelectorAll('a[href="#'+sec.id+'"]').forEach(function(a){a.style.display='none'})}});
+
+// light follows the mouse on boxes
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+// golden stars floating up, going outside each photo
+document.querySelectorAll('.ph').forEach(function(ph){
+ var box=document.createElement('div');box.className='phw';ph.parentNode.insertBefore(box,ph);box.appendChild(ph);
+ var w=document.createElement('div');w.className='stars';box.appendChild(w);
+ var h=box.offsetHeight+140,cols=['#f0a93a','#ffd36b','#e8832a','#ffe9b8'];
+ for(var i=0;i<24;i++){var st=document.createElement('i');var z=8+Math.random()*10;
+  st.style.cssText='left:'+(Math.random()*96)+'%;width:'+z+'px;height:'+z+'px;background:'+cols[i%4]+';animation-duration:'+(5+Math.random()*6)+'s;animation-delay:-'+(Math.random()*10)+'s;--dx:'+((Math.random()-.5)*60)+'px;--up:-'+h+'px';
+  w.appendChild(st)}
+});
+
+// click: shadow + light from the bottom (touchstart lets :active work on iPhones)
+document.addEventListener('click',function(e){var t=e.target.closest('.card,.bt');if(!t)return;t.classList.remove('lit');void t.offsetWidth;t.classList.add('lit');setTimeout(function(){t.classList.remove('lit')},900)});
+document.addEventListener('touchstart',function(){},{passive:true});
+
+// forms open the email app
+$('cf').onsubmit=function(e){e.preventDefault();location.href='mailto:m8562485@gmail.com?subject='+encodeURIComponent('New project enquiry')+'&body='+encodeURIComponent('Name: '+$('n').value+'\nEmail: '+$('e').value+'\nService: '+$('s').value+'\n\n'+$('m').value)};
+</script>
